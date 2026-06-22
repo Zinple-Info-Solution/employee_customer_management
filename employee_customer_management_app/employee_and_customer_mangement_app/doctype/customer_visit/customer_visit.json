@@ -7,15 +7,16 @@
  "engine": "InnoDB",
  "field_order": [
   "employee_id",
-  "customer",
   "visit_type",
-  "visit_date",
   "check_in_time",
-  "check_out_time",
   "latitude",
-  "longitude",
-  "visit_notes",
   "next_followup_date",
+  "visit_notes",
+  "column_break_xbkf",
+  "customer",
+  "visit_date",
+  "check_out_time",
+  "longitude",
   "direction"
  ],
  "fields": [
@@ -74,12 +75,16 @@
    "fieldname": "direction",
    "fieldtype": "Data",
    "label": "Direction"
+  },
+  {
+   "fieldname": "column_break_xbkf",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-05-12 13:07:30.972898",
+ "modified": "2026-06-22 15:54:13.701464",
  "modified_by": "Administrator",
  "module": "employee and customer mangement app",
  "name": "Customer Visit",
