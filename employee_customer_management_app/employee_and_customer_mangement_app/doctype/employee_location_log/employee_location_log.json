@@ -8,8 +8,9 @@
  "field_order": [
   "employee_id",
   "latitude",
-  "longitude",
-  "event_time"
+  "column_break_dtqt",
+  "event_time",
+  "longitude"
  ],
  "fields": [
   {
@@ -31,12 +32,16 @@
    "fieldname": "event_time",
    "fieldtype": "Datetime",
    "label": "Event Time"
+  },
+  {
+   "fieldname": "column_break_dtqt",
+   "fieldtype": "Column Break"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-05-13 07:18:33.731501",
+ "modified": "2026-06-22 15:47:46.366441",
  "modified_by": "Administrator",
  "module": "employee and customer mangement app",
  "name": "Employee Location Log",
