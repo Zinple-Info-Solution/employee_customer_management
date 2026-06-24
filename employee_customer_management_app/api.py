@@ -137,25 +137,33 @@ def create_customer_visit():
     data = frappe.request.get_json()
 
     visit = frappe.new_doc("Customer Visit")
+    
+    visit.naming_series = "DCV.-"
 
-    visit.employee_id = data.get("employee_id")
+    visit.customer_id = data.get("customer_id")
+    visit.customer_name = data.get("customer_name")
 
-    # customer field now links to Lead
-    visit.customer = data.get("customer_id")
-
-    visit.visit_type = data.get("visit_type")
     visit.visit_date = data.get("visit_date")
 
-    visit.check_in_time = data.get("check_in_time")
-    visit.check_out_time = data.get("check_out_time")
+    visit.in_time = data.get("in_time")
+    visit.out_time = data.get("out_time")
 
     visit.latitude = data.get("latitude")
     visit.longitude = data.get("longitude")
 
-    visit.visit_notes = data.get("visit_notes")
-
     visit.next_followup_date = data.get("next_followup_date")
+    visit.outcome_of_visit = data.get("outcome_of_visit")
+
+    visit.sales_person = data.get("sales_person")
+    visit.sales_person_name = data.get("sales_person_name")
+
+    visit.contacted = data.get("contacted")
+    visit.projectsitems = data.get("projectsitems")
+
+    visit.payment_collected = data.get("payment_collected")
     visit.direction = data.get("direction")
+
+    visit.remarks = data.get("remarks")
 
     visit.insert(ignore_permissions=True)
 
@@ -166,6 +174,8 @@ def create_customer_visit():
         "message": "Customer Visit Created Successfully",
         "visit_id": visit.name
     }
+
+
 # =========================================================
 # LOCATION LOG (SINGLE + BULK)
 # API:
