@@ -1,0 +1,80 @@
+<div class="attendance-board-page">
+
+  <!-- Toolbar -->
+  <div class="page-toolbar frappe-card" style="padding: 12px 16px; margin-bottom: 16px;">
+    <div class="row">
+      <div class="col-md-3">
+        <div class="form-group mb-0">
+          <label class="control-label text-muted" style="font-size: 12px;">Employee ID</label>
+          <input type="text" id="filter-emp-id" class="form-control form-control-sm"
+            placeholder="Search by ID…">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group mb-0">
+          <label class="control-label text-muted" style="font-size: 12px;">Full Name</label>
+          <input type="text" id="filter-name" class="form-control form-control-sm"
+            placeholder="Search by name…">
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group mb-0">
+          <label class="control-label text-muted" style="font-size: 12px;">Department</label>
+          <select id="filter-dept" class="form-control form-control-sm">
+            <option value="">All departments</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="form-group mb-0">
+          <label class="control-label text-muted" style="font-size: 12px;">Date</label>
+          <input type="date" id="filter-date" class="form-control form-control-sm">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary bar -->
+  <div class="row mb-3" id="summary-bar">
+    <div class="col-md-3">
+      <div class="frappe-card text-center" style="padding: 12px;">
+        <div class="text-muted" style="font-size: 12px;">Total</div>
+        <div id="stat-total" style="font-size: 22px; font-weight: 500;">—</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="frappe-card text-center" style="padding: 12px;">
+        <div class="text-muted" style="font-size: 12px;">Checked In</div>
+        <div id="stat-in" style="font-size: 22px; font-weight: 500; color: var(--green-500);">—</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="frappe-card text-center" style="padding: 12px;">
+        <div class="text-muted" style="font-size: 12px;">Checked Out</div>
+        <div id="stat-out" style="font-size: 22px; font-weight: 500; color: var(--red-400);">—</div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="frappe-card text-center" style="padding: 12px;">
+        <div class="text-muted" style="font-size: 12px;">Not Checked In</div>
+        <div id="stat-absent" style="font-size: 22px; font-weight: 500; color: var(--gray-500);">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading spinner -->
+  <div id="attendance-loading" class="text-center" style="padding: 60px 0; display: none;">
+    <div class="spinner-border text-primary" role="status"></div>
+    <p class="text-muted mt-3">Loading attendance data…</p>
+  </div>
+
+  <!-- Empty state -->
+  <div id="attendance-empty" style="display: none; text-align: center; padding: 80px 0;">
+    <i class="uil uil-user-times" style="font-size: 48px; color: var(--gray-400);"></i>
+    <p class="text-muted mt-3">No employees match your filters</p>
+  </div>
+
+  <!-- Cards grid -->
+  <div id="attendance-grid" class="attendance-grid"></div>
+
+</div>
