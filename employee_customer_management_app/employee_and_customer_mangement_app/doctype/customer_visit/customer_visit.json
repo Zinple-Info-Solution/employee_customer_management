@@ -12,6 +12,7 @@
   "latitude",
   "next_followup_date",
   "visit_notes",
+  "location",
   "column_break_xbkf",
   "customer",
   "visit_date",
@@ -79,13 +80,18 @@
   {
    "fieldname": "column_break_xbkf",
    "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Geolocation",
+   "label": "Location"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-06-22 15:54:13.701464",
- "modified_by": "Administrator",
+ "modified": "2026-07-02 12:16:10.653903",
+ "modified_by": "akshay.r.ravi@gmail.com",
  "module": "employee and customer mangement app",
  "name": "Customer Visit",
  "naming_rule": "Expression (old style)",
