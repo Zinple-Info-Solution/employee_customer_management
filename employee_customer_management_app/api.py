@@ -134,10 +134,10 @@ def create_customer_visit():
     if frappe.request.method != "POST":
         frappe.throw(_("Only POST method allowed"))
 
-    data = frappe.request.get_json()
+    data = frappe.form_dict
 
     visit = frappe.new_doc("Customer Visit")
-    
+
     visit.naming_series = "DCV.-"
 
     visit.customer_id = data.get("customer_id")
@@ -148,10 +148,13 @@ def create_customer_visit():
     visit.in_time = data.get("in_time")
     visit.out_time = data.get("out_time")
 
+    # Latitude & Longitude
     visit.latitude = data.get("latitude")
     visit.longitude = data.get("longitude")
 
     visit.next_followup_date = data.get("next_followup_date")
+    visit.next_followup_activity = data.get("next_followup_activity")
+    visit.create_followup_todo = data.get("create_followup_todo")
     visit.outcome_of_visit = data.get("outcome_of_visit")
 
     visit.sales_person = data.get("sales_person")
@@ -167,6 +170,22 @@ def create_customer_visit():
 
     visit.insert(ignore_permissions=True)
 
+    # Upload one or more files
+    if "file" in frappe.request.files:
+
+        for uploaded_file in frappe.request.files.getlist("file"):
+
+            file_doc = frappe.get_doc({
+                "doctype": "File",
+                "file_name": uploaded_file.filename,
+                "attached_to_doctype": "Customer Visit",
+                "attached_to_name": visit.name,
+                "content": uploaded_file.stream.read(),
+                "is_private": 0
+            })
+
+            file_doc.insert(ignore_permissions=True)
+
     frappe.db.commit()
 
     return {
@@ -176,6 +195,38 @@ def create_customer_visit():
     }
 
 
+@frappe.whitelist(allow_guest=False)
+def create_todo():
+
+    if frappe.request.method != "POST":
+        frappe.throw(_("Only POST method allowed"))
+
+    data = frappe.request.get_json()
+
+    todo = frappe.new_doc("ToDo")
+
+    todo.description = data.get("description")
+    todo.status = data.get("status", "Open")
+    todo.priority = data.get("priority", "Medium")
+    todo.date = data.get("due_date")
+
+    todo.allocated_to = data.get("allocated_to") or frappe.session.user
+
+    if data.get("reference_type") and data.get("reference_name"):
+        todo.reference_type = data.get("reference_type")
+        todo.reference_name = data.get("reference_name")
+
+    todo.insert(ignore_permissions=True)
+
+    frappe.db.commit()
+
+    return {
+        "status": "success",
+        "message": "ToDo Created Successfully",
+        "todo_id": todo.name
+    }
+    
+    
 # =========================================================
 # LOCATION LOG (SINGLE + BULK)
 # API:

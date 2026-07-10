@@ -14,6 +14,8 @@
   "latitude",
   "longitude",
   "next_followup_date",
+  "next_followup_activity",
+  "create_followup_todo",
   "outcome_of_visit",
   "column_break_xbkf",
   "sales_person",
@@ -123,12 +125,23 @@
    "fieldname": "remarks",
    "fieldtype": "Small Text",
    "label": "Remarks"
+  },
+  {
+   "fieldname": "next_followup_activity",
+   "fieldtype": "Data",
+   "label": "Next Followup Activity"
+  },
+  {
+   "default": "0",
+   "fieldname": "create_followup_todo",
+   "fieldtype": "Check",
+   "label": "Create Followup ToDo"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-06-24 12:03:14.384194",
+ "modified": "2026-07-10 15:47:10.187031",
  "modified_by": "Administrator",
  "module": "employee and customer mangement app",
  "name": "Customer Visit",
